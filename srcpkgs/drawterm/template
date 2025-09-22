@@ -1,22 +1,23 @@
 # Template file for 'drawterm'
 pkgname=drawterm
-version=0.0.20201103
+version=0.0.20250919
 revision=1
-_hghash=1d3e2b3502f1
-makedepends="libX11-devel libXt-devel"
+_githash=73fadf6cc5bb45316209d2b8e11d47a535dc8f5c
+hostmakedepends="pkg-config wayland-devel"
+makedepends="libxkbcommon-devel wayland-devel wayland-protocols pipewire-devel libdecor-devel"
 short_desc="Connect to Plan 9 CPU servers from other operating systems"
 maintainer="Enno Boland <gottox@voidlinux.org>"
-license="LPL-1.02"
+license="MIT"
 homepage="http://drawterm.9front.org/"
-distfiles="https://code.9front.org/hg/${pkgname}/archive/${_hghash}.tar.gz"
-checksum=5740acc4f7eb8f0ea0524839847d993b7865d240070da69f7a28ca3b7aef6813
+distfiles="https://git.9front.org/git/plan9front/drawterm/${_githash}/snap.tar.gz"
+checksum=a1d3d0a18dae09f0019a0879fa6656c06c118d707c744402bbaf01f60550def4
 
-case "$XBPS_TARGET_MACHINE" in
-	armv5*) CFLAGS+=" -DARMv5" ;;
-esac
+do_configure() {
+	cp ${FILESDIR}/Make.void-wayland .
+}
 
 do_build() {
-	make AR=$AR AS=$AS RANLIB=$RANLIB CC=$CC CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" CONF=unix ${makejobs}
+	make CONF=void-wayland ${makejobs}
 }
 
 do_install() {

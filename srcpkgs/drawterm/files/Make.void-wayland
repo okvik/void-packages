@@ -1,0 +1,17 @@
+# Void Linux XBPS build
+O=o
+OS=posix
+GUI=wl
+AUDIO=pipewire
+TARG=drawterm
+
+CFLAGS += -c
+CFLAGS += -Wall -Wno-missing-braces -Wno-parentheses
+CFLAGS += -I$(ROOT) -I$(ROOT)/include -I$(ROOT)/kern
+CFLAGS += -pthread -DPTHREAD
+CFLAGS += $(shell pkg-config --cflags libpipewire-0.3)
+
+LDFLAGS += -pthread
+LDADD = -lm -lrt -lwayland-client -lxkbcommon -lpipewire-0.3 -ldecor-0
+
+all: default
