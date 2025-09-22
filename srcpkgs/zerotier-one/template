@@ -1,0 +1,26 @@
+# Template file for 'zerotier-one'
+pkgname=zerotier-one
+version=1.16.0
+revision=1
+build_style=gnu-makefile
+makedepends="pkg-config cargo sqlite-devel openssl-devel"
+short_desc="Network Virtualization Everywhere"
+maintainer="Viktor Pocedulić <kvik@a-b.xyz>"
+license="BUSL-1.1"
+homepage="https://www.zerotier.com/"
+distfiles="https://github.com/zerotier/ZeroTierOne/archive/${version}.tar.gz"
+checksum=aa9de313d365bf0efb3871aaa56f2d323a08f46df47b627c4eff4f4203fa7fc5
+repository=nonfree
+
+post_patch() {
+	vsed -i make-linux.mk -e 's/sbin/bin/g'
+}
+
+do_check() {
+	make selftest
+	./zerotier-selftest
+}
+
+post_install() {
+	vsv zerotier
+}
