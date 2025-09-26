@@ -1,6 +1,6 @@
 # Template file for 'grafana'
 pkgname=grafana
-version=10.1.5
+version=12.2.0
 revision=1
 build_style=go
 go_import_path=github.com/grafana/grafana
@@ -12,9 +12,7 @@ license="Apache-2.0"
 homepage="https://grafana.com"
 distfiles="https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz
 https://github.com/grafana/grafana/archive/v${version}.tar.gz"
-checksum="ecb1acffca5b64c1305c70523da73e82e27719c6014b7a88473ec97aa66e550d
- 17ce835c9a52483685eb145f54c34c12716398f9b98ece10ccab9f670e29983a"
-broken="segfault in codegen in pre_build"
+checksum="c4f53551ed4887c792caeb9d02fa0c1a36e3db9ee8bdda32b1ced810cb135a93 0d55795b21cf5494e5e3ff33627f7bbb940de9298d0a0aa86831c2f2f15fef1e"
 
 system_accounts="_grafana"
 _grafana_homedir="/var/lib/grafana"
